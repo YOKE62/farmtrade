@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yzpc.library.mapper.UserMapper">
+
+    <select id="queryUserlist" resultType="User">
+        select * from user
+        <where>
+            <if test="userName != null and userName != ''">
+                and userName like concat('%',#{userName},'%')
+            </if>
+            <if test="userPassword != null and userPassword != ''">
+                and userPassword like concat('%',#{userPassword},'%')
+            </if>
+        </where>
+    </select>
+
+    <!-- 修复这里：userId → user_id -->
+<!--    <select id="queryUserByid" resultType="User">-->
+<!--        select * from user where userId = #{userId}-->
+<!--    </select>-->
+<!--    新增用户-->
+    <insert id="addUser" keyProperty="userId" useGeneratedKeys="true">-- 自增长列
+            insert into user(user_name,user_password,user_email,user_role,user_status)
+            values(#{userName},#{userPassword},#{userEmail},#{userRole},#{userStatus})
+    </insert>
+
+    <update id="updateUser">
+            update user
+            <set>
+                <if test="userName != null">
+                    user_name =#{userName},
+                </if>
+                <if test="userPassword != null">
+                    user_password= #{userPassword},
+                </if>
+                user_email= #{userEmail},
+                user_role= #{userRole},
+                user_status= #{userStatus},
+            </set>
+            where user_id=#{userId}
+    </update>
+
+<!--    <delete id="deleteUserByid">-->
+<!--        delete from user where userId=#{userId}-->
+<!--    </delete>-->
+</mapper>
